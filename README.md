@@ -4,6 +4,8 @@ Repository: https://github.com/hsmazumdar/four-sample-pileup
 
 ## Reproduce the results
 
+Reviewers: please use release **v1.0-NIM-A** (`git clone --branch v1.0-NIM-A https://github.com/hsmazumdar/four-sample-pileup`) — the exact code and data used for the submitted manuscript.
+
 These commands rebuild the paper's figures and tables from the measured
 Fe-55 traces in `real_data/sdd_fe55/`. Pile-up events are constructed
 by adding two isolated measured pulses; they are not a high-rate
