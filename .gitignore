@@ -23,9 +23,21 @@ Desktop.ini
 # Local Cursor notes (not for reviewers)
 _session/
 
-# Journal manuscript — keep off GitHub (publisher pre-publication policy)
+# Journal manuscript and submission pack — never publish
 ManuscriptDraft.docx
 ManuscriptDraft.docs
 ManuscriptDraftV2.docx
 ManuscriptDraft*.docx
-~$*.docx
+ManuscriptDraft*
+Manuscript*.pdf
+Cover_letter*
+Highlights*
+Submission_*
+*.docx
+*.doc
+*.tex
+
+# Reviewer output of run_all.py (regenerated; keep the mapping README)
+output/*
+!output/README.md
+!output/.gitignore

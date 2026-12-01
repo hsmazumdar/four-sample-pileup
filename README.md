@@ -2,6 +2,64 @@
 
 Repository: https://github.com/hsmazumdar/four-sample-pileup
 
+## Reproduce the results
+
+These commands rebuild the paper's figures and tables from the measured
+Fe-55 traces in `real_data/sdd_fe55/`. Pile-up events are constructed
+by adding two isolated measured pulses; they are not a high-rate
+recording. This repository does not contain the manuscript or other
+submission files.
+
+### Prerequisites
+
+- Python 3.10 or later (tested on Windows with Python 3.13.1)
+- The packages in `requirements.txt`: `numpy>=1.26` and `matplotlib>=3.8`
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### One command
+
+From the repository root:
+
+```bash
+python run_all.py
+```
+
+On Windows you can run `run_all.bat`, which installs the requirements
+and then calls `run_all.py`. On macOS or Linux: `chmod +x run_all.sh && ./run_all.sh`.
+
+Expected runtime: about one minute on a recent desktop CPU. A timed run
+on HsmPc1 (Windows, Python 3.13.1) completed in 42 seconds on 1 Dec 2026
+(Asia/Calcutta). Most of that time is the operating-region sweeps
+(Figs 3-4, Tables 2-5).
+
+### Expected outputs
+
+Files are written under `artifacts/` and copied to `output/`.
+Mapping to manuscript draft V8b (names only, not manuscript text):
+
+| File in `output/` | Manuscript item |
+|---------------------|-----------------|
+| `sdd_shape_fit.png` | Fig. 1 |
+| `sparse_samples.png` | Fig. 2 |
+| `v5_pd_vs_dt.png` | Fig. 3 |
+| `v5_operating_region.png` | Fig. 4 |
+| `RESULTS.md`, `pileup_confusion.csv`, `pileup_metrics.csv`, `test_report.txt` | Table 1 |
+| `v5_n_sweep.csv`, `v5_f1_vs_n.png` | Table 2 |
+| `v5_baselines.csv`, `v5_baselines.png` | Table 3 |
+| `v5_snr.csv`, `v5_snr.png` | Table 4 |
+| `v5_poisson.csv` | Table 5 |
+| `v5_summary.json` (`kernel_mae_ch`, `empirical_mae_ch`) | Table 6, template MAE only |
+
+Fig. 5 (word length) and Tables 7-8 (fixed-point emulation; individual
+versus segment split) are not produced by this launcher; this tree has
+no public script for those items. See `output/README.md` for the
+supporting CSV files.
+
+A finer-grained command list is under [Reproduce (reviewer), optional steps](#reproduce-reviewer-optional-steps).
+
 Lab proof of concept for a **resource-constrained radiation source counting
 front-end**. After a leading-edge trigger, **four** uniformly spaced ADC
 samples are latched. A tiny MLP tags pile-up; height is a frozen-shape
@@ -27,7 +85,7 @@ four sample registers.
      pileup_flag                 peak_height (A1)
 ```
 
-## Reproduce (reviewer)
+## Reproduce (reviewer), optional steps
 
 ```bash
 python -m pip install -r requirements.txt
@@ -158,9 +216,11 @@ about 120 phases on a 0.1-sample δ grid. Do not quote a measured latency.
 ## Repository map
 
 ```
+run_all.py / run_all.bat / run_all.sh   one-command reproduction
 synthesize_data.py         data synthesizer (reviewer entry)
 run_poc.py                 train + RESULTS.md
 RESULTS.md                 tabulated pile-up + peak
+output/                    key figures and tables from run_all.py
 sparse_pileup/pulse_sim.py    synthesizer engine (not RTL)
 sparse_pileup/sampler.py      trigger + 4 taps (RTL)
 sparse_pileup/mlp.py          4-5-1 pile-up MAC + sigmoid (RTL = forward)

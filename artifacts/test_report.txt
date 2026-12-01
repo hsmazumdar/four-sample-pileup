@@ -1,4 +1,4 @@
-Held-out report (not a paper claim; SDD-fitted CR-RC^8, OT-LS height, synthetic pile-up)
+Held-out report (not a paper claim; real Fe-55 singles + constructed pile-up, OT-LS height)
   Pile-up  n=1000  (true pile-up 95)
            acc=0.955  F1=0.690  precision=1.000  recall=0.526
            tp=50  fp=0  tn=905  fn=45
