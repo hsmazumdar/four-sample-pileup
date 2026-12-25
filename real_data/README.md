@@ -64,3 +64,9 @@ Fe-55 vs periodic high pulses, and overlay four post-trigger taps.
 - `isolated_fe55_snippets.npz` is a library of isolated singles used to
   **construct** pile-up by linear superposition. That is not measured
   high-rate pile-up. Rebuild with `python -m sparse_pileup.real_pulse_lib`.
+
+## Note added for v2.0-JINST
+
+The recordings contain eight natural overlaps closer than 2.5 us (pulse numbers 281, 282, 1703, 1849, 2712, 2737,
+2984, 3189). Pulses 1849 and 3189 are also in `isolated_fe55_snippets.npz` and should be excluded from it.
+See `../jinst/artifacts_v9/v9_natural.csv`.

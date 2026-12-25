@@ -4,7 +4,13 @@ Repository: https://github.com/hsmazumdar/four-sample-pileup
 
 ## Reproduce the results
 
-Reviewers: please use release **v1.0-NIM-A** (`git clone --branch v1.0-NIM-A https://github.com/hsmazumdar/four-sample-pileup`) — the exact code and data used for the submitted manuscript.
+> **Current analysis: folder [`jinst/`](jinst/README.md), release v2.0-JINST** (`git clone --branch v2.0-JINST https://github.com/hsmazumdar/four-sample-pileup`).
+>
+> It corrects the earlier work described below. The earlier network was trained only at Fe-55 pulse heights and
+> partly responds to height: it flags all single pulses at twice the Mn K-alpha height as pile-up. The recordings
+> also contain eight natural overlaps, two of which had been stored in the isolated-pulse library.
+
+The rest of this page describes the earlier V5 analysis, archived as release **v1.0-NIM-A**.
 
 These commands rebuild the paper's figures and tables from the measured
 Fe-55 traces in `real_data/sdd_fe55/`. Pile-up events are constructed

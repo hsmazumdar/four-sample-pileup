@@ -1,0 +1,97 @@
+V9 energy-matched experiments; python 3.13.18 numpy 2.5.3
+  train: rms residual on the pulse 9.8 ch, phase s.d. 0.30 samples; fitted height / (peak - baseline) = 1.0042
+  val: rms residual on the pulse 9.8 ch, phase s.d. 0.31 samples; fitted height / (peak - baseline) = 1.0045
+  test: rms residual on the pulse 9.6 ch, phase s.d. 0.30 samples; fitted height / (peak - baseline) = 1.0041
+  train: 1739 pulses, segments [4, 5, 6, 8, 10, 11, 16, 17, 18, 19, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 38, 40, 41, 43, 45, 49, 51, 52, 54, 56, 57, 58, 59, 61]
+  val: 584 pulses, segments [1, 7, 12, 20, 23, 36, 39, 42, 47, 48, 53, 55]
+  test: 553 pulses, segments [2, 3, 9, 13, 14, 15, 34, 37, 44, 46, 50, 60]
+
+[A] V7 check
+  network TP 52 FP 0; retrigger TP 56 FP 0
+
+[B] Height shortcut in the V7 network
+  one-comparison height threshold {'thr': 1267.0, 'tp': 38, 'fp': 0, 'or_tp': 93, 'or_fp': 0, 'net_tp': 52, 'retrig_tp': 56}
+  isolated 600 ch: V7 network flags 0.000, retrigger 0.000
+  isolated 900 ch: V7 network flags 0.000, retrigger 0.000
+  isolated 1200 ch: V7 network flags 0.000, retrigger 0.000
+  isolated 1500 ch: V7 network flags 0.000, retrigger 0.000
+  isolated 1800 ch: V7 network flags 0.181, retrigger 0.000
+  isolated 2100 ch: V7 network flags 0.705, retrigger 0.000
+  isolated 2400 ch: V7 network flags 1.000, retrigger 0.000
+  isolated 2700 ch: V7 network flags 1.000, retrigger 0.002
+  isolated 3000 ch: V7 network flags 1.000, retrigger 0.006
+  isolated 3300 ch: V7 network flags 1.000, retrigger 0.014
+  isolated 3600 ch: V7 network flags 1.000, retrigger 0.048
+
+[C] Energy-matched protocol
+  tail ratio                       FF=0.0035 R=0.541 R(<=1.0us)=0.972 | OR retrig FF=0.0035 R=0.948 close=0.972
+  logistic (normalised)            FF=0.0050 R=0.610 R(<=1.0us)=0.977 | OR retrig FF=0.0050 R=0.972 close=0.977
+  template misfit                  FF=0.0053 R=0.591 R(<=1.0us)=0.996 | OR retrig FF=0.0053 R=0.978 close=0.996
+  net norm s1                      FF=0.0047 R=0.626 R(<=1.0us)=0.993 | OR retrig FF=0.0047 R=0.982 close=0.993
+  net raw s1                       FF=0.0070 R=0.658 R(<=1.0us)=0.991 | OR retrig FF=0.0070 R=0.984 close=0.991
+  net norm s2                      FF=0.0040 R=0.630 R(<=1.0us)=0.992 | OR retrig FF=0.0040 R=0.982 close=0.992
+  net raw s2                       FF=0.0080 R=0.654 R(<=1.0us)=0.991 | OR retrig FF=0.0080 R=0.984 close=0.991
+  net norm s3                      FF=0.0040 R=0.631 R(<=1.0us)=0.993 | OR retrig FF=0.0040 R=0.981 close=0.993
+  net raw s3                       FF=0.0067 R=0.653 R(<=1.0us)=0.991 | OR retrig FF=0.0067 R=0.984 close=0.991
+  net norm s4                      FF=0.0040 R=0.632 R(<=1.0us)=0.992 | OR retrig FF=0.0040 R=0.982 close=0.992
+  net raw s4                       FF=0.0060 R=0.654 R(<=1.0us)=0.993 | OR retrig FF=0.0060 R=0.984 close=0.993
+  net norm s5                      FF=0.0040 R=0.633 R(<=1.0us)=0.993 | OR retrig FF=0.0040 R=0.982 close=0.993
+  net raw s5                       FF=0.0065 R=0.656 R(<=1.0us)=0.991 | OR retrig FF=0.0065 R=0.984 close=0.991
+  width at half height (stream)    FF=0.0000 R=0.663 R(<=1.0us)=0.800 | OR retrig FF=0.0000 R=0.836 close=0.800
+  V7 network (frozen)              FF=0.5357 R=0.448 R(<=1.0us)=0.798 | OR retrig FF=0.5357 R=0.818 close=0.798
+  retrigger, original (stream)     FF=0.0067 R=0.437 R(<=1.0us)=0.001 | OR retrig FF=0.0067 R=0.437 close=0.001
+  retrigger (stream)               FF=0.0000 R=0.430 R(<=1.0us)=0.001 | OR retrig FF=0.0000 R=0.430 close=0.001
+  raw V7 test mix: false flags of 905 {'tail ratio': 8, 'logistic (normalised)': 2, 'template misfit': 2, 'width at half height (stream)': 0, 'V7 network (frozen)': 0, 'retrigger, original (stream)': 0, 'retrigger (stream)': 0, 'net norm s5': 3, 'net raw s1': 0}
+  pairs of 95 {'tail ratio': 61, 'logistic (normalised)': 61, 'template misfit': 61, 'width at half height (stream)': 91, 'V7 network (frozen)': 52, 'retrigger, original (stream)': 56, 'retrigger (stream)': 56, 'net norm s5': 64, 'net raw s1': 66}
+  OR retrigger {'tail ratio': 95, 'logistic (normalised)': 95, 'template misfit': 95, 'width at half height (stream)': 91, 'V7 network (frozen)': 95, 'retrigger, original (stream)': 56, 'retrigger (stream)': 56, 'net norm s5': 95, 'net raw s1': 95}
+  pairs found by net norm s5 only / by the other only: {'tail ratio': [371, 6], 'logistic (normalised)': [101, 10], 'template misfit': [185, 19], 'width at half height (stream)': [694, 817], 'V7 network (frozen)': [924, 185], 'retrigger, original (stream)': [2205, 1421], 'retrigger (stream)': [2208, 1396], 'net norm s5': [0, 0], 'net raw s1': [24, 125]}
+
+[D] Noise, window, word length, height
+  {'added_sigma': 0, 'net_ff': np.float64(0.004), 'net_recall_close': np.float64(0.9931192660550459), 'net_recall': np.float64(0.63275), 'misfit_ff': np.float64(0.00525), 'misfit_recall_close': np.float64(0.9959862385321101), 'misfit_recall': np.float64(0.59125), 'retrigger_ff': np.float64(0.0)}
+  {'added_sigma': 10, 'net_ff': np.float64(0.00375), 'net_recall_close': np.float64(0.9879587155963303), 'net_recall': np.float64(0.59975), 'misfit_ff': np.float64(0.00575), 'misfit_recall_close': np.float64(0.9902522935779816), 'misfit_recall': np.float64(0.58325), 'retrigger_ff': np.float64(0.0)}
+  {'added_sigma': 20, 'net_ff': np.float64(0.00425), 'net_recall_close': np.float64(0.9277522935779816), 'net_recall': np.float64(0.53575), 'misfit_ff': np.float64(0.007), 'misfit_recall_close': np.float64(0.9598623853211009), 'misfit_recall': np.float64(0.54625), 'retrigger_ff': np.float64(0.00025)}
+  {'added_sigma': 40, 'net_ff': np.float64(0.00575), 'net_recall_close': np.float64(0.19954128440366972), 'net_recall': np.float64(0.1165), 'misfit_ff': np.float64(0.005), 'misfit_recall_close': np.float64(0.0011467889908256881), 'misfit_recall': np.float64(0.001), 'retrigger_ff': np.float64(0.085)}
+  {'n': 4, 'stride_ns': 400, 'span_us': 1.2, 'weights': 31, 'false_flag': np.float64(0.00475), 'recall': np.float64(0.62625), 'recall_close': np.float64(0.9931192660550459)}
+  {'n': 8, 'stride_ns': 200, 'span_us': 1.4, 'weights': 51, 'false_flag': np.float64(0.006), 'recall': np.float64(0.72875), 'recall_close': np.float64(0.9902522935779816)}
+  {'n': 12, 'stride_ns': 100, 'span_us': 1.1, 'weights': 71, 'false_flag': np.float64(0.006), 'recall': np.float64(0.602), 'recall_close': np.float64(0.9965596330275229)}
+  {'n': 8, 'stride_ns': 400, 'span_us': 2.8, 'weights': 51, 'false_flag': np.float64(0.00425), 'recall': np.float64(0.99875), 'recall_close': np.float64(0.9971330275229358)}
+  {'n': 16, 'stride_ns': 200, 'span_us': 3.0, 'weights': 91, 'false_flag': np.float64(0.002), 'recall': np.float64(0.999), 'recall_close': np.float64(0.9977064220183486)}
+  {'bits': 8, 'agree': 0.9865, 'recall_close': np.float64(0.9919724770642202), 'false_flag': np.float64(0.022)}
+  {'bits': 10, 'agree': 0.99625, 'recall_close': np.float64(0.9936926605504587), 'false_flag': np.float64(0.0085)}
+  {'bits': 12, 'agree': 0.999625, 'recall_close': np.float64(0.9931192660550459), 'false_flag': np.float64(0.004)}
+  {'bits': 14, 'agree': 0.99975, 'recall_close': np.float64(0.9931192660550459), 'false_flag': np.float64(0.00425)}
+  {'bits': 16, 'agree': 0.999875, 'recall_close': np.float64(0.9931192660550459), 'false_flag': np.float64(0.004)}
+  {'height_ch': 600, 'n': 2000, 'bias_ch': np.float64(0.1296880947440655), 'sd_ch': np.float64(11.192777667743082)}
+  {'height_ch': 900, 'n': 2000, 'bias_ch': np.float64(-0.18308452172493692), 'sd_ch': np.float64(11.24182578548271)}
+  {'height_ch': 1200, 'n': 2000, 'bias_ch': np.float64(-0.8339619582770658), 'sd_ch': np.float64(10.958898832065561)}
+  {'height_ch': 1800, 'n': 2000, 'bias_ch': np.float64(-0.24655692696582537), 'sd_ch': np.float64(10.99707421310088)}
+  {'height_ch': 2400, 'n': 2000, 'bias_ch': np.float64(0.17684377142306063), 'sd_ch': np.float64(11.507244599195824)}
+  {'height_ch': 3000, 'n': 2000, 'bias_ch': np.float64(0.27576614848807346), 'sd_ch': np.float64(11.554485639696845)}
+  {'height_ch': 3600, 'n': 2000, 'bias_ch': np.float64(-0.10307701056441215), 'sd_ch': np.float64(11.412681541716845)}
+
+[E] Natural pile-up in the recordings
+  pulse_id=281  segment=6  peak_ch=1991  width_samples=21  rms_one=148.41  rms_two=26.20  A1=1060.53  A2=1439.47  gap_us=0.52  tail ratio=1  logistic (normalised)=1  template misfit=1  width at half height (stream)=1  V7 network (frozen)=1  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=1  net raw s1=1
+  pulse_id=282  segment=6  peak_ch=2388  width_samples=18  rms_one=20.82  rms_two=9.95  A1=1527.39  A2=923.38  gap_us=0.17  tail ratio=0  logistic (normalised)=0  template misfit=1  width at half height (stream)=0  V7 network (frozen)=1  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=1  net raw s1=1
+  pulse_id=476  segment=9  peak_ch=1927  width_samples=17  rms_one=9.71  rms_two=9.62  A1=178.71  A2=1751.08  gap_us=0.03  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=0  V7 network (frozen)=1  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=0  net raw s1=0
+  pulse_id=1217  segment=23  peak_ch=1682  width_samples=18  rms_one=15.46  rms_two=14.15  A1=433.47  A2=1260.10  gap_us=0.10  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=0  V7 network (frozen)=0  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=0  net raw s1=0
+  pulse_id=1353  segment=26  peak_ch=1784  width_samples=18  rms_one=10.31  rms_two=10.07  A1=100.00  A2=1683.43  gap_us=0.21  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=0  V7 network (frozen)=0  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=0  net raw s1=0
+  pulse_id=1474  segment=28  peak_ch=1156  width_samples=25  rms_one=21.64  rms_two=17.50  A1=100.00  A2=1155.32  gap_us=1.64  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=0  V7 network (frozen)=0  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=0  net raw s1=0
+  pulse_id=1703  segment=32  peak_ch=1538  width_samples=23  rms_one=248.60  rms_two=34.47  A1=1163.85  A2=1209.33  gap_us=0.72  tail ratio=1  logistic (normalised)=1  template misfit=1  width at half height (stream)=1  V7 network (frozen)=1  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=1  net raw s1=1
+  pulse_id=1812  segment=35  peak_ch=2426  width_samples=17  rms_one=17.88  rms_two=17.88  A1=1259.80  A2=1165.18  gap_us=0.00  tail ratio=0  logistic (normalised)=0  template misfit=1  width at half height (stream)=0  V7 network (frozen)=1  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=0  net raw s1=0
+  pulse_id=1849  segment=36  peak_ch=1185  width_samples=29  rms_one=367.10  rms_two=18.29  A1=1161.99  A2=1071.21  gap_us=1.14  tail ratio=1  logistic (normalised)=1  template misfit=1  width at half height (stream)=1  V7 network (frozen)=0  retrigger, original (stream)=1  retrigger (stream)=1  net norm s5=1  net raw s1=1
+  pulse_id=2712  segment=52  peak_ch=1197  width_samples=17  rms_one=412.62  rms_two=21.75  A1=1193.04  A2=1177.42  gap_us=2.47  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=1  V7 network (frozen)=0  retrigger, original (stream)=1  retrigger (stream)=1  net norm s5=0  net raw s1=0
+  pulse_id=2737  segment=53  peak_ch=1316  width_samples=18  rms_one=384.82  rms_two=22.27  A1=1320.77  A2=1104.26  gap_us=2.12  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=1  V7 network (frozen)=0  retrigger, original (stream)=1  retrigger (stream)=1  net norm s5=0  net raw s1=0
+  pulse_id=2941  segment=56  peak_ch=2680  width_samples=18  rms_one=18.97  rms_two=18.93  A1=133.08  A2=2533.53  gap_us=0.05  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=0  V7 network (frozen)=1  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=0  net raw s1=0
+  pulse_id=2984  segment=57  peak_ch=1155  width_samples=17  rms_one=436.61  rms_two=26.36  A1=1162.23  A2=1243.90  gap_us=2.28  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=1  V7 network (frozen)=0  retrigger, original (stream)=1  retrigger (stream)=1  net norm s5=0  net raw s1=0
+  pulse_id=2991  segment=57  peak_ch=2310  width_samples=18  rms_one=13.85  rms_two=9.94  A1=156.45  A2=2162.48  gap_us=0.24  tail ratio=1  logistic (normalised)=0  template misfit=0  width at half height (stream)=0  V7 network (frozen)=1  retrigger, original (stream)=0  retrigger (stream)=0  net norm s5=0  net raw s1=0
+  pulse_id=3189  segment=61  peak_ch=1192  width_samples=32  rms_one=353.38  rms_two=11.51  A1=1187.50  A2=1009.96  gap_us=1.47  tail ratio=0  logistic (normalised)=0  template misfit=0  width at half height (stream)=1  V7 network (frozen)=0  retrigger, original (stream)=1  retrigger (stream)=1  net norm s5=0  net raw s1=0
+
+[F] Untouched measured singles, coarse template search, eight taps on natural pairs
+  false flags on the 553 unmodified test pulses: {'tail ratio': 4, 'logistic (normalised)': 2, 'template misfit': 4, 'width at half height (stream)': 0, 'V7 network (frozen)': 0, 'retrigger, original (stream)': 0, 'retrigger (stream)': 0, 'net norm s5': 3, 'net raw s1': 2}
+  {'phase_step_samples': 0.1, 'phases': 121, 'false_flag': np.float64(0.00525), 'recall': np.float64(0.59125), 'recall_close': np.float64(0.9959862385321101)}
+  {'phase_step_samples': 0.5, 'phases': 25, 'false_flag': np.float64(0.005), 'recall': np.float64(0.5615), 'recall_close': np.float64(0.9575688073394495)}
+  {'phase_step_samples': 1.0, 'phases': 13, 'false_flag': np.float64(0.0065), 'recall': np.float64(0.463), 'recall_close': np.float64(0.805045871559633)}
+  {'phase_step_samples': 2.0, 'phases': 7, 'false_flag': np.float64(0.00325), 'recall': np.float64(0.33375), 'recall_close': np.float64(0.5928899082568807)}
+  accepted natural pairs [281, 282, 1703, 1849, 2712, 2737, 2984, 3189]; eight taps flag [1, 1, 1, 1, 1, 1, 1, 1]; false flags on test singles 3
+  chance expectation within 2.5 us: 8.1 pairs
+done 44 s
